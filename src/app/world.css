@@ -1278,3 +1278,4 @@ html.lenis, html.lenis body { height: auto; }
 .lb-big { font-size: 26px; }
 .lb-face.back ul { gap: 7px; }
 .lb-face.back li { font-size: 12px; line-height: 1.38; }
+.lb-sum { -webkit-line-clamp: 4; }

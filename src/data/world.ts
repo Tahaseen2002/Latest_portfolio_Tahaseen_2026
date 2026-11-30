@@ -119,12 +119,13 @@ export const pins: Pin[] = [
     role: "Software Engineer (Former Intern) · Campus placement",
     headline: "FMS taught me to ship for real users.",
     story: [
-      "I joined through campus placement as a web development intern on enterprise payroll and labor-intelligence platforms, and grew into a software engineer.",
-      "I built React, Next.js and Angular apps, analytics dashboards and CRUD modules, and migrated legacy portals to Next.js.",
+      "I joined through campus placement knowing HTML, CSS, JavaScript and a little Angular, and started as a React-focused intern.",
+      "With one senior engineer I converted a live microservice platform (one Angular app, one React app) into a single Next.js app, and was converted to full-time.",
+      "Then I owned React modules in the FMS Portal, where stores across the US and Canada track revenue, labour and sales: live APIs, optimised and secured.",
     ],
     metrics: [
       { value: "Intern → FTE", label: "full-time offer" },
-      { value: "3", label: "frameworks shipped in" },
+      { value: "2 → 1", label: "apps merged into Next.js" },
     ],
     cta: { label: "See the journey", href: "#journey" },
   },
@@ -140,8 +141,8 @@ export const pins: Pin[] = [
     role: "Software Engineer · Growth & development",
     headline: "CodingLimits taught me to own a product.",
     story: [
-      "I drove full-stack architecture for Talsy, a recruitment and HR SaaS, working directly with the founders.",
-      "I built the core modules, the APIs, a multi-tenant role-based access system and AI resume parsing, and ran it on GCP and Vercel.",
+      "This is where I became a backend developer: I learnt NestJS, wrote APIs and learnt to secure them.",
+      "I built Talsy, a talent discovery and recruitment platform: personas and role-based access for recruiters, account managers and team leads, AI resume parsing and matching, and production builds on GCP.",
     ],
     metrics: [
       { value: "150+", label: "REST APIs" },
@@ -235,14 +236,14 @@ export const journey: JourneyStop[] = [
   {
     id: "fms", label: "FMS Solutions", when: "Jun 2023 – Apr 2024", place: "Hyderabad", x: 724, y: 106, color: "#c26a3a", initial: "F",
     title: "FMS taught me to ship for real users.",
-    text: "I joined through **campus placement** as an intern on enterprise payroll platforms, and grew into a **software engineer** with a full-time offer.",
-    metrics: [{ value: "Intern → FTE", label: "full-time offer" }, { value: "3", label: "frameworks shipped in" }],
+    text: "Joined as a **React** intern knowing HTML, CSS and JS, helped move a live platform to **Next.js**, went **full-time**, then built the **FMS Portal** for stores across the US and Canada.",
+    metrics: [{ value: "Intern → FTE", label: "full-time offer" }, { value: "2 → 1", label: "apps merged into Next.js" }],
     gallery: [{ src: "/photos/fms-id.webp", caption: "My first ID card", pos: "50% 45%" }, { src: "/photos/fms-team.webp", caption: "The FMS team" }],
   },
   {
     id: "codinglimits", label: "CodingLimits", when: "May 2024 – Jul 2025", place: "Nellore", x: 1354, y: 976, color: "#24408e", initial: "C",
     title: "CodingLimits taught me to own a product.",
-    text: "I drove full-stack architecture for **Talsy**, a recruitment SaaS, working directly with the founders: APIs, **multi-tenant RBAC** and AI resume parsing.",
+    text: "Learnt **NestJS** and APIs, then built **Talsy**, a talent discovery and recruitment platform: **personas & RBAC**, AI resume parsing and matching, deployed on **GCP**.",
     metrics: [{ value: "150+", label: "REST APIs" }, { value: "50+", label: "enterprise clients" }],
     gallery: [{ src: "/photos/cl-techteam.webp", caption: "The tech team", wide: true }, { src: "/photos/cl-team.webp", caption: "The whole CodingLimits family" }],
     logo: "/photos/cl-logo.webp",

@@ -109,14 +109,16 @@ export const experience: Job[] = [
     company: "CodingLimits",
     period: "May 2024 – Jul 2025",
     intro:
-      "Drove full-stack architecture and feature delivery for Talsy, a SaaS platform for end-to-end recruitment and HR operations, working directly with the founders.",
-    stack: ["Next.js", "React", "NestJS", "GCP", "TypeScript"],
+      "Where I became a backend developer: I learnt NestJS, wrote and secured APIs, and built Talsy, a talent discovery and recruitment platform, from scratch to production, working directly with the founders.",
+    stack: ["NestJS", "Node.js", "Next.js", "React", "TypeScript", "GCP"],
     highlights: [
-      "Led end-to-end development of core recruitment and HR modules used by 50+ enterprise clients.",
+      "Built Talsy end to end, used by 50+ enterprise clients.",
+      "Learnt NestJS and backend from the ground up: writing APIs, then securing them.",
+      "Worked on personas and role-based access for recruiters, account managers, team leads and more.",
       "Built and optimized 150+ REST APIs with <50ms response times under high concurrency.",
       "Architected a multi-tenant RBAC system with JWT-based authentication.",
-      "Delivered AI-powered resume parsing and candidate ranking to automate screening.",
-      "Ran infrastructure on GCP and Vercel with CI/CD pipelines and 99.9% uptime.",
+      "Delivered AI resume parsing and resume-to-job matching to automate screening.",
+      "Took the application from scratch to production builds on GCP and Vercel, with CI/CD and 99.9% uptime.",
     ],
   },
   {
@@ -124,14 +126,13 @@ export const experience: Job[] = [
     company: "FMS Solutions",
     period: "Jun 2023 – Apr 2024",
     intro:
-      "Grew from web development intern to software engineer on enterprise payroll and labor-intelligence platforms.",
-    stack: ["React", "Next.js", "Angular", "Bootstrap", "Git"],
+      "Joined as an intern knowing HTML, CSS, JavaScript and a little Angular, started as a React-focused developer, and grew into a full-time software engineer.",
+    stack: ["React", "Next.js", "Angular", "JavaScript", "REST APIs"],
     highlights: [
-      "Built and enhanced enterprise web apps in React, Next.js and Angular within Agile teams.",
-      "Reduced load times through efficient data fetching and HTTP interceptors.",
-      "Created dynamic CRUD modules for revenue, labor and sales analytics dashboards.",
-      "Migrated legacy internal portals to Next.js and contributed React Native features.",
-      "Earned a full-time offer for code quality and proactive UI improvements.",
+      "With one senior engineer, converted a live microservice platform (one Angular app, one React app) into a single Next.js app.",
+      "Earned a full-time offer based on performance.",
+      "Owned React modules in the FMS Portal, where stores across the US and Canada track revenue, labour and sales.",
+      "Integrated live APIs, sped them up with efficient data fetching and HTTP interceptors, and learnt to secure them.",
     ],
   },
 ];
