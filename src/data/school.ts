@@ -33,6 +33,13 @@ export const school = {
     hintOpen: "Move the spotlight",
     acts: ["Skits", "Dance"],
   },
+  result: {
+    kicker: "10th standard · State board",
+    title: "Then the marks came in.",
+    text: "I scored 10 out of 10 in the state board exams. That score got me selected for the six-year integrated programme at IIIT Nuzvid.",
+    hint: "Show my result",
+    again: "See it again",
+  },
   friends: {
     kicker: "By the end of school",
     title: "I found my voice.",

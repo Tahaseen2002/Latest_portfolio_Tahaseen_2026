@@ -61,7 +61,7 @@ export const pins: Pin[] = [
       { value: "21", label: "public repos" },
     ],
     milestones: [
-      { year: "2017", text: "Finished 10th at a government school, Andhra Pradesh" },
+      { year: "2017", text: "Scored 10/10 in 10th, state board, at a government school in Andhra Pradesh" },
       { year: "2023", text: "B.Tech CSE, IIIT Nuzvid · GPA 8.5 · campus placement" },
       { year: "2023", text: "Joined FMS Solutions as an intern, earned a full-time offer" },
       { year: "2024", text: "CodingLimits: owned Talsy, 150+ APIs for 50+ enterprise clients" },
@@ -81,6 +81,7 @@ export const pins: Pin[] = [
     headline: "I was the quiet one. Then I found my voice.",
     story: ["Timid, but curious about everything. A scholarship exam, a handball court and a stage slowly changed that."],
     metrics: [
+      { value: "10/10", label: "10th, state board" },
       { value: "4 years", label: "NMMS scholarship" },
       { value: "Zone level", label: "handball" },
     ],
@@ -96,14 +97,14 @@ export const pins: Pin[] = [
     initial: "R",
     title: "IIIT Nuzvid (RGUKT)",
     role: "11th & 12th + B.Tech, Computer Science & Engineering",
-    headline: "Where I learned how systems work.",
+    headline: "10/10 got me in. Keeping up was the real test.",
     story: [
-      "Six years at Rajiv Gandhi University of Knowledge and Technologies, Nuzvid: two years of pre-university, then a B.Tech in Computer Science & Engineering.",
-      "I graduated with a GPA of 8.5, and a campus placement that became my first job.",
+      "A six-year integrated programme: two years of PUC, then a B.Tech in Computer Science & Engineering.",
+      "Early hiccups, first lines of HTML and Python, a six-month campus internship, and the placement that started my career.",
     ],
     metrics: [
       { value: "8.5", label: "GPA" },
-      { value: "2017–23", label: "PUC + B.Tech CSE" },
+      { value: "6 years", label: "PUC + B.Tech CSE" },
     ],
     cta: { label: "See the journey", href: "#journey" },
   },
@@ -225,12 +226,13 @@ export const journey: JourneyStop[] = [
   {
     id: "school", label: "Markapur", when: "Till 2017", place: "Markapur, Andhra Pradesh", x: 1056, y: 568, color: "#d97706", initial: "M",
     title: "Where it all started.",
-    text: "I grew up and studied in **Markapur**, Andhra Pradesh, always curious about **how things work**.",
+    text: "I grew up and studied in **Markapur**, Andhra Pradesh, always curious about **how things work**. A **10/10** in my 10th state board exams got me into IIIT Nuzvid.",
+    metrics: [{ value: "10/10", label: "10th, state board" }, { value: "4 years", label: "NMMS scholarship" }],
   },
   {
     id: "college", label: "IIIT Nuzvid", when: "2017 – 2023", place: "Nuzvid", x: 1719, y: 274, color: "#7a5aa6", initial: "R",
     title: "Where I learned how systems are built.",
-    text: "Six years at **RGUKT Nuzvid**: pre-university, then a B.Tech in **Computer Science & Engineering**. I graduated with a campus placement in hand.",
+    text: "Six years at **RGUKT Nuzvid**: PUC, then a B.Tech in **Computer Science & Engineering**. First code, a **six-month campus internship**, and a placement in hand.",
     metrics: [{ value: "8.5", label: "GPA" }, { value: "2023", label: "graduated" }],
   },
   {
@@ -279,7 +281,7 @@ export const meCard = {
       id: "school",
       label: "School",
       items: [
-        { title: "Government school, Andhra Pradesh", text: "10th standard, 2017. NMMS scholarship, zone-level handball, skits and dance on stage." },
+        { title: "Government school, Andhra Pradesh", text: "10/10 in 10th, state board, 2017. NMMS scholarship, zone-level handball, skits and dance on stage." },
         { title: "IIIT Nuzvid (RGUKT)", text: "PUC + B.Tech CSE, 2017–2023. GPA 8.5." },
         { title: "Campus placement", text: "Walked out of college into my first job at FMS." },
       ],

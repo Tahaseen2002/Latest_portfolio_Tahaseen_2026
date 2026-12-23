@@ -8,7 +8,7 @@
 .sc button:focus-visible { outline: 3px solid var(--w-blue); outline-offset: 4px; }
 
 /* the bar stays above the paper sections */
-.place-bar:has(.sc-voice) { z-index: 6; }
+.place-bar:has(.sc-voice, .cg-meter) { z-index: 6; }
 
 /* voice meter */
 .sc-voice { --v: 0; margin-left: auto; display: inline-flex; align-items: center; gap: 12px; color: var(--w-ink); }
@@ -22,6 +22,7 @@
 .sc-exam { --cut-bg: var(--sc-2); }
 .sc-play { --cut-bg: var(--sc-1); }
 .sc-show { --cut-bg: var(--sc-show); }
+.sc-marks { --cut-bg: var(--sc-2); }
 .sc-voice-end { --cut-bg: var(--sc-1); padding-bottom: 60px; }
 .sc-split { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 90px); align-items: center; }
 .sc-play .sc-split { grid-template-columns: 1.25fr 1fr; }
@@ -126,7 +127,16 @@
 .sc-stage-hint { position: absolute; z-index: 3; right: calc(9% + 58px); top: 38%; font-size: 29px; line-height: 1; color: #fff; pointer-events: none; }
 .is-open .sc-stage-hint { left: 0; right: 0; top: auto; bottom: 14px; text-align: center; font-size: 25px; }
 
-/* 5. paper people */
+/* 5. the result */
+.sc-result { display: flex; flex-direction: column; align-items: center; gap: 26px; margin-top: clamp(20px, 3vw, 40px); }
+.sc-score10 { position: relative; display: flex; align-items: flex-end; justify-content: center; font-family: var(--font-wide), sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(110px, 21vw, 300px); line-height: 1; letter-spacing: -0.05em; }
+.sc-reel { display: block; height: 1em; width: 1.72em; overflow: hidden; color: var(--w-accent); }
+.sc-reel > span { display: block; }
+.sc-reel b { display: block; height: 1em; line-height: 1; font-weight: 800; text-align: right; padding-right: 0.06em; }
+.sc-of { font-size: 0.36em; line-height: 1.25; letter-spacing: -0.03em; color: var(--w-ink); }
+.sc-bit { position: absolute; left: 50%; top: 45%; width: 13px; height: 20px; border-radius: 2px; pointer-events: none; }
+
+/* 6. paper people */
 .sc-people { max-width: 1060px; margin: clamp(30px, 4vw, 54px) auto 0; text-align: center; }
 .sc .sc-chain { display: flex; justify-content: center; align-items: flex-end; width: 100%; padding: 0; background: none; border: 0; perspective: 900px; }
 .sc-chain svg { width: calc(100% / 7); max-width: 146px; flex: none; overflow: visible; filter: drop-shadow(0 10px 8px rgba(40, 25, 5, 0.22)); }

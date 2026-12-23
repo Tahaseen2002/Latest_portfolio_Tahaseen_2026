@@ -7,9 +7,10 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { useEffect } from "react";
 import type { Pin } from "@/data/world";
-import { education, experience } from "@/data/profile";
+import { experience } from "@/data/profile";
 import { projects } from "@/data/projects";
 import SchoolStory, { VoiceMeter } from "./SchoolStory";
+import CollegeStory, { YearMeter } from "./CollegeStory";
 
 const company: Record<string, string> = { j2w: "J2W", codinglimits: "CodingLimits", fms: "FMS Solutions" };
 
@@ -35,13 +36,16 @@ export default function PlacePage({ pin, index, total, onClose, onNext, nextTitl
           </button>
           <span className="place-chip">
             <span className="place-chip-dot" style={{ background: pin.color }} />
-            {pin.title}
+            {pin.id === "college" ? pin.label : pin.title}
           </span>
           {pin.id === "school" && <VoiceMeter />}
+          {pin.id === "college" && <YearMeter />}
         </header>
 
         {pin.id === "school" ? (
           <SchoolStory onClose={onClose} onNext={onNext} nextTitle={nextTitle} />
+        ) : pin.id === "college" ? (
+          <CollegeStory onClose={onClose} onNext={onNext} nextTitle={nextTitle} />
         ) : (
           <>
         <section className="place-hero">
@@ -127,21 +131,6 @@ export default function PlacePage({ pin, index, total, onClose, onNext, nextTitl
                   </li>
                 ))}
               </ol>
-            </article>
-          )}
-
-          {/* College */}
-          {pin.id === "college" && (
-            <article className="place-block">
-              <h2>{education.degree}</h2>
-              <p>
-                {education.school} · {education.period} · GPA {education.gpa}
-              </p>
-              <ul className="place-points">
-                <li>Two years of pre-university (11th &amp; 12th), then a four-year B.Tech in Computer Science &amp; Engineering.</li>
-                <li>Graduated with a GPA of 8.5.</li>
-                <li>Joined FMS Solutions through campus placement.</li>
-              </ul>
             </article>
           )}
 

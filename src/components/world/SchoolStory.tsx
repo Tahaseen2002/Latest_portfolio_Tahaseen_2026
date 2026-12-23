@@ -1,6 +1,6 @@
 "use client";
 
-// The school story: five chapters, each with one thing to play with.
+// The school story: six chapters, each with one thing to play with.
 // The idea that ties them together is volume. The first headline is a chalk
 // whisper, the last one fills the screen, and the meter in the bar grows with it.
 
@@ -40,7 +40,7 @@ export function VoiceMeter() {
   );
 }
 
-function Copy({ kicker, title, text, size }: { kicker: string; title: string; text: string; size: number }) {
+export function Copy({ kicker, title, text, size }: { kicker: string; title: string; text: string; size: number }) {
   return (
     <motion.div className={`sc-copy sc-size-${size}`} initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.7, ease: EASE }}>
       <p className="sc-kicker hand">{kicker}</p>
@@ -367,7 +367,47 @@ function Stage() {
   );
 }
 
-// ---------- 5. Paper people: unfold a crowd ----------
+// ---------- 5. The result: a reel that climbs to 10 ----------
+const REEL = ["?", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
+const BITS = Array.from({ length: 30 }, (_, i) => {
+  const a = (i / 30) * Math.PI * 2;
+  const far = 0.65 + ((i * 7) % 10) / 14;
+  return { x: Math.cos(a) * 330 * far, y: Math.sin(a) * 190 * far - 60, r: (i * 97) % 360, c: ["#e5533d", "#f4c542", "#2f7d5b", "#2563eb", "#d9778c"][i % 5] };
+});
+
+function Result() {
+  const t = school.result;
+  const [run, setRun] = useState(0);
+  const [landed, setLanded] = useState(false);
+  const reduce = useReducedMotion();
+  return (
+    <div className="sc-result">
+      <div className="sc-score10" role="img" aria-label="10 out of 10">
+        <span className="sc-reel">
+          <motion.span key={run} initial={{ y: "0%" }} animate={{ y: run ? `${(-100 * (REEL.length - 1)) / REEL.length}%` : "0%" }} transition={{ duration: reduce ? 0 : 1.9, ease: [0.3, 0, 0.1, 1] }} onAnimationComplete={() => run > 0 && setLanded(true)}>
+            {REEL.map((n) => (
+              <b key={n}>{n}</b>
+            ))}
+          </motion.span>
+        </span>
+        <span className="sc-of">/10</span>
+        {landed && !reduce && BITS.map((b, i) => <motion.i key={`${run}-${i}`} className="sc-bit" style={{ background: b.c }} initial={{ x: 0, y: 0, rotate: 0, opacity: 1 }} animate={{ x: b.x, y: [0, b.y, b.y + 170], rotate: b.r + 360, opacity: [1, 1, 0] }} transition={{ duration: 1.7, ease: "easeOut" }} />)}
+      </div>
+      <button
+        className="w-btn dark"
+        data-cursor="Reveal"
+        onClick={() => {
+          setLanded(false);
+          setRun((r) => r + 1);
+        }}
+      >
+        {landed ? t.again : t.hint}
+      </button>
+    </div>
+  );
+}
+
+// ---------- 6. Paper people: unfold a crowd ----------
 const DOLL = "M50 6 a17 17 0 1 1 -0.1 0 Z M36 44 H64 C78 46 90 60 100 62 V76 C86 76 76 68 70 64 L74 118 H62 L56 164 H44 L38 118 H26 L30 64 C24 68 14 76 0 76 V62 C10 60 22 46 36 44 Z";
 const DOLL_COLORS = ["#2f7d5b", "#e0a12e", "#7a5aa6", "#e5533d", "#2563eb", "#d9778c", "#c26a3a"];
 
@@ -428,6 +468,10 @@ export default function SchoolStory({ onClose, onNext, nextTitle }: { onClose: (
       <section className="cut sc-chapter sc-show">
         <Copy {...school.stage} size={4} />
         <Stage />
+      </section>
+      <section className="cut sc-chapter sc-marks">
+        <Copy {...school.result} size={4} />
+        <Result />
       </section>
       <section className="cut sc-chapter sc-voice-end">
         <Copy {...school.friends} size={5} />
