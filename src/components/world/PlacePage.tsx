@@ -9,6 +9,7 @@ import { useEffect } from "react";
 import type { Pin } from "@/data/world";
 import { education, experience } from "@/data/profile";
 import { projects } from "@/data/projects";
+import SchoolStory, { VoiceMeter } from "./SchoolStory";
 
 const company: Record<string, string> = { j2w: "J2W", codinglimits: "CodingLimits", fms: "FMS Solutions" };
 
@@ -36,8 +37,13 @@ export default function PlacePage({ pin, index, total, onClose, onNext, nextTitl
             <span className="place-chip-dot" style={{ background: pin.color }} />
             {pin.title}
           </span>
+          {pin.id === "school" && <VoiceMeter />}
         </header>
 
+        {pin.id === "school" ? (
+          <SchoolStory onClose={onClose} onNext={onNext} nextTitle={nextTitle} />
+        ) : (
+          <>
         <section className="place-hero">
           <p className="kicker" style={{ color: pin.color }}>
             Stop {index + 1} of {total} · {job?.period ?? pin.year}
@@ -162,6 +168,8 @@ export default function PlacePage({ pin, index, total, onClose, onNext, nextTitl
             </button>
           </div>
         </section>
+          </>
+        )}
       </motion.div>
     </motion.div>
   );

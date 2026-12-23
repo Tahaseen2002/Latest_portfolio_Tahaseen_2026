@@ -42,7 +42,7 @@ export default function Cursor() {
       setLabel(t?.closest?.("[data-cursor]")?.getAttribute("data-cursor") || null);
       setVisible(!!t?.closest?.(".world, [data-cursor]"));
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true }); // capture: also hears pages that scroll inside
     const track = (e: PointerEvent) => { lx = e.clientX; ly = e.clientY; };
     window.addEventListener("pointermove", track, { passive: true });
     // After a click the page under the cursor often changes (a card opens, a page grows): re-check
@@ -60,7 +60,7 @@ export default function Cursor() {
     return () => {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("click", onClick, true);
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onScroll, true);
       window.removeEventListener("pointermove", track);
       document.removeEventListener("pointerleave", onLeave);
       document.documentElement.classList.remove("has-cursor");
