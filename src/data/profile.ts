@@ -129,9 +129,9 @@ export const experience: Job[] = [
       "Joined as an intern knowing HTML, CSS, JavaScript and a little Angular, started as a React-focused developer, and grew into a full-time software engineer.",
     stack: ["React", "Next.js", "Angular", "JavaScript", "REST APIs"],
     highlights: [
-      "With one senior engineer, converted a live microservice platform (one Angular app, one React app) into a single Next.js app.",
+      "With one senior engineer, rebuilt our microservice application (Angular and React on .NET) in Next.js as a POC demo.",
       "Earned a full-time offer based on performance.",
-      "Owned React modules in the FMS Portal, where stores across the US and Canada track revenue, labour and sales.",
+      "Owned React modules in the FMS Portal, where 1,000+ stores across the US and Canada track revenue, labour and sales.",
       "Integrated live APIs, sped them up with efficient data fetching and HTTP interceptors, and learnt to secure them.",
     ],
   },

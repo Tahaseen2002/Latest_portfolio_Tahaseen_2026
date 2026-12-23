@@ -10,6 +10,7 @@ import type { Pin } from "@/data/world";
 import { experience } from "@/data/profile";
 import { projects } from "@/data/projects";
 import SchoolStory, { VoiceMeter } from "./SchoolStory";
+import FmsStory, { DayClock } from "./FmsStory";
 import CollegeStory, { YearMeter } from "./CollegeStory";
 
 const company: Record<string, string> = { j2w: "J2W", codinglimits: "CodingLimits", fms: "FMS Solutions" };
@@ -40,12 +41,15 @@ export default function PlacePage({ pin, index, total, onClose, onNext, nextTitl
           </span>
           {pin.id === "school" && <VoiceMeter />}
           {pin.id === "college" && <YearMeter />}
+          {pin.id === "fms" && <DayClock />}
         </header>
 
         {pin.id === "school" ? (
           <SchoolStory onClose={onClose} onNext={onNext} nextTitle={nextTitle} />
         ) : pin.id === "college" ? (
           <CollegeStory onClose={onClose} onNext={onNext} nextTitle={nextTitle} />
+        ) : pin.id === "fms" ? (
+          <FmsStory onClose={onClose} onNext={onNext} nextTitle={nextTitle} />
         ) : (
           <>
         <section className="place-hero">

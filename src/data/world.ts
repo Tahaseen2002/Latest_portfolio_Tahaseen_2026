@@ -121,12 +121,12 @@ export const pins: Pin[] = [
     headline: "FMS taught me to ship for real users.",
     story: [
       "I joined through campus placement knowing HTML, CSS, JavaScript and a little Angular, and started as a React-focused intern.",
-      "With one senior engineer I converted a live microservice platform (one Angular app, one React app) into a single Next.js app, and was converted to full-time.",
-      "Then I owned React modules in the FMS Portal, where stores across the US and Canada track revenue, labour and sales: live APIs, optimised and secured.",
+      "With one senior engineer I revamped our microservice application (Angular and React on .NET) in Next.js as a POC demo, and was converted to full-time.",
+      "Then I worked on the FMS Portal: revenue and sales graphs and tables for 1,000+ stores across the US and Canada.",
     ],
     metrics: [
       { value: "Intern → FTE", label: "full-time offer" },
-      { value: "2 → 1", label: "apps merged into Next.js" },
+      { value: "1,000+", label: "stores on the portal" },
     ],
     cta: { label: "See the journey", href: "#journey" },
   },
@@ -238,8 +238,8 @@ export const journey: JourneyStop[] = [
   {
     id: "fms", label: "FMS Solutions", when: "Jun 2023 – Apr 2024", place: "Hyderabad", x: 724, y: 106, color: "#c26a3a", initial: "F",
     title: "FMS taught me to ship for real users.",
-    text: "Joined as a **React** intern knowing HTML, CSS and JS, helped move a live platform to **Next.js**, went **full-time**, then built the **FMS Portal** for stores across the US and Canada.",
-    metrics: [{ value: "Intern → FTE", label: "full-time offer" }, { value: "2 → 1", label: "apps merged into Next.js" }],
+    text: "Joined as a **React** intern knowing HTML, CSS and JS, rebuilt our app in **Next.js** as a POC, went **full-time**, then worked on the **FMS Portal** for **1,000+ stores** in the US and Canada.",
+    metrics: [{ value: "Intern → FTE", label: "full-time offer" }, { value: "1,000+", label: "stores on the portal" }],
     gallery: [{ src: "/photos/fms-id.webp", caption: "My first ID card", pos: "50% 45%" }, { src: "/photos/fms-team.webp", caption: "The FMS team" }],
   },
   {
