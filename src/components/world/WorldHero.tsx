@@ -210,7 +210,7 @@ export default function WorldHero({ name, avatar }: { name: string; avatar: stri
             <motion.aside
               key={open.id}
               layoutId={`place-${open.id}`}
-              className={`story ${open.x < 35 ? "on-right" : ""} ${open.milestones ? "is-me" : ""}`}
+              className={`story ${open.x < 35 ? "on-right" : ""} ${open.id === "me" ? "is-me" : ""}`}
               data-lenis-prevent
               role="dialog"
               aria-label={open.title}
@@ -224,7 +224,7 @@ export default function WorldHero({ name, avatar }: { name: string; avatar: stri
                 ×
               </button>
               {open.id === "me" ? (
-                <MeCard />
+                <MeCard onOpen={() => setExpanded(true)} />
               ) : (
                 <>
               {open.photo ? (
@@ -238,7 +238,7 @@ export default function WorldHero({ name, avatar }: { name: string; avatar: stri
               <h2>{open.title}</h2>
               <p className="story-role">{open.role}</p>
               <p className="story-headline">{open.headline}</p>
-              {!open.milestones && open.story.map((s) => (
+              {open.story.map((s) => (
                 <p key={s} className="story-text">
                   {s}
                 </p>
@@ -251,16 +251,6 @@ export default function WorldHero({ name, avatar }: { name: string; avatar: stri
                   </motion.div>
                 ))}
               </div>
-              {open.milestones && (
-                <ol className="story-miles">
-                  {open.milestones.map((m, i) => (
-                    <motion.li key={m.text} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.35 + i * 0.07 }}>
-                      <b>{m.year}</b>
-                      <span>{m.text}</span>
-                    </motion.li>
-                  ))}
-                </ol>
-              )}
                 </>
               )}
               {open.id !== "me" && (

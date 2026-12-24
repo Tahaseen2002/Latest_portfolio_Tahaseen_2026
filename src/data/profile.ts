@@ -69,6 +69,7 @@ export const experience: Job[] = [
         summary:
           "An AI-first assessment platform, used to run campus hiring for VIT (assessai.joulestowatts.com). AI scores candidates, proctors them and verifies who they are, from test to final result.",
         points: [
+          "Built single-handedly: frontend, backend and AWS deployment. The VIT drive ran with 3,700 candidates at a time.",
           "AI evaluation engine: LLMs grade candidate answers against the question bank and produce scores with reasoning, replacing manual grading.",
           "AI proctoring: models monitor test sessions to flag cheating and suspicious behaviour in real time.",
           "AI identity verification: matches each candidate against their registered identity to prevent impersonation.",
@@ -82,7 +83,7 @@ export const experience: Job[] = [
         summary:
           "Worked on-site at GE HealthCare to automate their Long-Term Storage process. This process archives every build artifact as an immutable record in JFrog Artifactory, so any microservice can be rebuilt from scratch years later.",
         points: [
-          "Replaced a manual, error-prone process that took months of repeated promotions per service with an end-to-end automated pipeline that needs no engineer intervention until it reports success or failure.",
+          "Architected the solution with the team for 100+ applications, each with its own versions and packages. A manual process that took months now finishes in one to two days and needs no engineer intervention until it reports success or failure.",
           "Developed three coordinated Groovy pipelines. An LTS orchestrator validates the input, creates LTS branches and starts a Branch Pipeline for each microservice in parallel batches. A Promotion pipeline handles artifact promotion.",
           "Automated dependency resolution: the pipeline reads missing artifacts from build errors, promotes them and rebuilds until the verification build succeeds.",
           "Replaced unstructured failure reporting with a single consolidated pass/fail report across every microservice.",
@@ -113,6 +114,8 @@ export const experience: Job[] = [
     stack: ["NestJS", "Node.js", "Next.js", "React", "TypeScript", "GCP"],
     highlights: [
       "Built Talsy end to end, used by 50+ enterprise clients.",
+      "Took requirements from stakeholders, gave demos and worked from live user feedback.",
+      "Mentored teammates while learning NestJS and Next.js.",
       "Learnt NestJS and backend from the ground up: writing APIs, then securing them.",
       "Worked on personas and role-based access for recruiters, account managers, team leads and more.",
       "Built and optimized 150+ REST APIs with <50ms response times under high concurrency.",

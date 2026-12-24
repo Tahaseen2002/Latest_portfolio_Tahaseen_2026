@@ -7,17 +7,15 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { useEffect } from "react";
 import type { Pin } from "@/data/world";
-import { experience } from "@/data/profile";
 import { projects } from "@/data/projects";
+import MeStory, { SmileMeter } from "./MeStory";
 import SchoolStory, { VoiceMeter } from "./SchoolStory";
 import FmsStory, { DayClock } from "./FmsStory";
+import LimitsStory, { VersionMeter } from "./LimitsStory";
+import J2wStory, { LapMeter } from "./J2wStory";
 import CollegeStory, { YearMeter } from "./CollegeStory";
 
-const company: Record<string, string> = { j2w: "J2W", codinglimits: "CodingLimits", fms: "FMS Solutions" };
-
 export default function PlacePage({ pin, index, total, onClose, onNext, nextTitle }: { pin: Pin; index: number; total: number; onClose: () => void; onNext: () => void; nextTitle: string }) {
-  const job = experience.find((j) => j.company === company[pin.id]);
-
   // Lock page scroll while the explanation is open; start it at the top
   useEffect(() => {
     const root = document.documentElement;
@@ -37,27 +35,36 @@ export default function PlacePage({ pin, index, total, onClose, onNext, nextTitl
           </button>
           <span className="place-chip">
             <span className="place-chip-dot" style={{ background: pin.color }} />
-            {pin.id === "college" ? pin.label : pin.title}
+            {pin.id === "college" || pin.id === "me" ? pin.label : pin.title}
           </span>
+          {pin.id === "me" && <SmileMeter />}
           {pin.id === "school" && <VoiceMeter />}
           {pin.id === "college" && <YearMeter />}
           {pin.id === "fms" && <DayClock />}
+          {pin.id === "codinglimits" && <VersionMeter />}
+          {pin.id === "j2w" && <LapMeter />}
         </header>
 
-        {pin.id === "school" ? (
+        {pin.id === "me" ? (
+          <MeStory onClose={onClose} onNext={onNext} nextTitle={nextTitle} />
+        ) : pin.id === "school" ? (
           <SchoolStory onClose={onClose} onNext={onNext} nextTitle={nextTitle} />
         ) : pin.id === "college" ? (
           <CollegeStory onClose={onClose} onNext={onNext} nextTitle={nextTitle} />
         ) : pin.id === "fms" ? (
           <FmsStory onClose={onClose} onNext={onNext} nextTitle={nextTitle} />
+        ) : pin.id === "codinglimits" ? (
+          <LimitsStory onClose={onClose} onNext={onNext} nextTitle={nextTitle} />
+        ) : pin.id === "j2w" ? (
+          <J2wStory onClose={onClose} onNext={onNext} nextTitle={nextTitle} />
         ) : (
           <>
         <section className="place-hero">
           <p className="kicker" style={{ color: pin.color }}>
-            Stop {index + 1} of {total} · {job?.period ?? pin.year}
+            Stop {index + 1} of {total}{pin.year && ` · ${pin.year}`}
           </p>
           <h1>{pin.title}</h1>
-          <p className="place-role">{job?.role ?? pin.role}</p>
+          <p className="place-role">{pin.role}</p>
           <p className="place-headline">{pin.headline}</p>
           <div className="place-metrics">
             {pin.metrics.map((m) => (
@@ -70,73 +77,11 @@ export default function PlacePage({ pin, index, total, onClose, onNext, nextTitl
         </section>
 
         <section className="place-body">
-          {(job ? [job.intro] : pin.story).map((p) => (
+          {pin.story.map((p) => (
             <p key={p} className="place-lead">
               {p}
             </p>
           ))}
-
-          {/* J2W: each project as its own block */}
-          {job?.engagements?.map((e, i) => (
-            <motion.article key={e.name} className="place-block" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}>
-              <div className="place-block-head">
-                <h2>{e.name}</h2>
-                <span className={`badge ${e.status === "Current" || e.status === "In use" ? "live" : ""}`}>{e.status}</span>
-              </div>
-              <p>{e.summary}</p>
-              <ul className="place-points">
-                {e.points.map((pt) => (
-                  <li key={pt}>{pt}</li>
-                ))}
-              </ul>
-            </motion.article>
-          ))}
-
-          {/* Other jobs: what I built there */}
-          {job && job.highlights.length > 0 && (
-            <article className="place-block">
-              <h2>What I built there</h2>
-              <ul className="place-points">
-                {job.highlights.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-            </article>
-          )}
-
-          {job && (
-            <div className="place-stack">
-              <p className="kicker">Tools I used</p>
-              <div className="pill-row">
-                {job.stack.map((s) => (
-                  <span key={s} className="pill">
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Me: photo + milestones */}
-          {pin.milestones && (
-            <article className="place-block">
-              <div className="place-me">
-                {pin.photo && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={pin.photo} alt="Photo of Tahaseen" />
-                )}
-                <h2>Milestones</h2>
-              </div>
-              <ol className="place-miles">
-                {pin.milestones.map((m) => (
-                  <li key={m.text}>
-                    <b>{m.year}</b>
-                    <span>{m.text}</span>
-                  </li>
-                ))}
-              </ol>
-            </article>
-          )}
 
           {/* Side projects */}
           {pin.id === "lab" && (

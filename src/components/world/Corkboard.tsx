@@ -32,7 +32,7 @@ export default function Corkboard({ photo, name }: { photo: string; name: string
         n.kind === "paper" ? (
           <motion.div key={n.id} className="paper" style={{ zIndex: z(n.id) }} onPointerDown={() => bringToFront(n.id)} drag dragConstraints={board} dragElastic={0.15} whileDrag={{ scale: 1.04 }} initial={{ rotate: tilt[i] }}>
             <span className="pushpin" style={{ background: pinColors[1] }} aria-hidden="true" />
-            <p className="kicker">Off the clock</p>
+            <p className="kicker">About me</p>
             <p className="paper-title">{n.title}</p>
             <ul>
               {n.lines.map((l) => (

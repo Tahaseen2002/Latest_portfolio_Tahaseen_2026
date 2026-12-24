@@ -1,0 +1,90 @@
+// The CodingLimits story (CodingLimits pin on the map → "View full story").
+// The page is one release: v0.1 at the top, v1.0 at the bottom.
+
+export const codinglimits = {
+  move: {
+    kicker: "May 2024 · A startup in Nellore",
+    title: "I left the big city for a small team.",
+    text: "I moved from Hyderabad to Nellore to join a startup as one of its starting team members.",
+    // Up to 13 letters a row
+    before: ["Hyderabad", "FMS Solutions", "Frontend"],
+    after: ["Nellore", "CodingLimits", "Full stack"],
+    rows: ["City", "Company", "Role"],
+    hint: "Depart",
+    back: "Play again",
+  },
+  backend: {
+    kicker: "Learning the backend",
+    title: "First, what happens after the click.",
+    text: "I knew the screens. Now I learnt everything behind them: NestJS, writing APIs, then securing them. In the end I built more than 150 of them.",
+    hint: "Send a request",
+    token: "Signed in",
+    layers: [
+      { name: "Next.js", role: "The screen", says: "Someone clicked. Off it goes." },
+      { name: "Guard", role: "NestJS", says: "Are you allowed in here?" },
+      { name: "Controller", role: "NestJS", says: "Got it. I know who handles this." },
+      { name: "Service", role: "NestJS", says: "Let me work that out." },
+      { name: "Database", role: "Storage", says: "Here is your data." },
+    ],
+    ok: "200 OK. The answer is back on the screen.",
+    no: "401. The guard stopped it. Sign in and try again.",
+  },
+  build: {
+    kicker: "Stakeholders · End to end",
+    title: "They told me what they needed. I built it.",
+    text: "I sat with stakeholders, took the requirements and delivered the whole application. That became Talsy, a talent discovery and recruitment platform.",
+    hint: "Drag from the sketch to the product",
+    asked: "What they asked for",
+    shipped: "What I built",
+    notes: ["search for people here", "best match on top", "each role gets its own view"],
+  },
+  feedback: {
+    kicker: "Demos · Testing · Live feedback",
+    title: "Then real users tried it.",
+    text: "I gave the demos, listened to live feedback from users, fixed, tested and deployed again.",
+    hint: "Tap the feedback to fix it",
+    done: "All fixed. Deployed again.",
+    example: "Example feedback",
+    notes: ["The button is too small.", "I can't read this text.", "Which one is the best match?"],
+  },
+  mentor: {
+    kicker: "Mentoring",
+    title: "I was teaching and learning at the same time.",
+    text: "From NestJS to Next.js, I learnt so much here. And as I learnt, I mentored people on my side of the team.",
+    hint: "Tap a line and I'll explain it",
+    lines: [
+      { code: "@Get('candidates')", tip: "This is the address the screen calls." },
+      { code: "@UseGuards(RolesGuard)", tip: "Always check who is asking first." },
+      { code: "findAll() {", tip: "Name it for what it does." },
+      { code: "  return this.service.findAll();", tip: "Keep this thin. The real work lives in the service." },
+      { code: "}", tip: "That's it. Now you write the next one." },
+    ],
+  },
+  travel: {
+    kicker: "The hard part",
+    title: "A one-way ticket. Some hard days. I got through.",
+    text: "I shifted from Hyderabad to Nellore for this job. I travelled a lot, and there were hardships along the way, but I was able to overcome them.",
+    hint: "Punch the ticket",
+    done: "Made it through.",
+    from: "Hyderabad",
+    to: "Nellore",
+    kind: "One way",
+    marks: ["Shifted cities", "Travelled a lot", "Faced hard days", "Overcame them"],
+  },
+  ship: {
+    kicker: "Version 1.0",
+    title: "Full stack.",
+    text: "Requirements, frontend, backend, demos, testing and deployment. I had now done all of it, for real users.",
+    hint: "Ship v1.0",
+    log: ["Requirements agreed", "Frontend and backend built", "Tests passed", "Demo done", "Deployed to GCP"],
+    stats: [
+      { value: "150+", label: "REST APIs" },
+      { value: "50+", label: "enterprise clients" },
+      { value: "99.9%", label: "uptime" },
+    ],
+    photos: [
+      { src: "/photos/cl-techteam.webp", alt: "Tahaseen with the CodingLimits tech team", caption: "The tech team", w: 1000, h: 563 },
+      { src: "/photos/cl-team.webp", alt: "The whole CodingLimits team together", caption: "The CodingLimits family", w: 1000, h: 750 },
+    ],
+  },
+};

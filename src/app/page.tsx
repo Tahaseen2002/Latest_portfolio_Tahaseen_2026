@@ -76,11 +76,11 @@ export default function Home() {
           <Reveal className="statement">
             <p className="kicker">About me</p>
             <p className="statement-text">
-              I started out studying <Mark kind="highlight" color="#93c5fd">computer science</Mark>, learning{" "}
-              <Mark kind="circle" color="#e5533d">how systems work.</Mark> Then I got curious about{" "}
-              <Mark kind="highlight" color="#fde047">why people use them.</Mark> Now I build{" "}
-              <Mark kind="underline" color="#1f6b4a">AI products</Mark> end to end, and try to leave code that{" "}
-              <Mark kind="highlight" color="#c4b5fd">makes the next developer smile.</Mark>
+              I was <Mark kind="circle" color="#e5533d">the quiet one</Mark> in school. Then I found{" "}
+              <Mark kind="highlight" color="#93c5fd">code,</Mark> and later the{" "}
+              <Mark kind="highlight" color="#fde047">people</Mark> who use it. Now I build{" "}
+              <Mark kind="underline" color="#1f6b4a">AI products</Mark> from the first requirement to the handover, and try to leave code that makes the next{" "}
+              <Mark kind="highlight" color="#c4b5fd">developer smile.</Mark>
             </p>
           </Reveal>
           <Corkboard photo={profile.headshot} name={profile.name} />

@@ -16,7 +16,7 @@ const Icon = {
 
 const tilts = [-4, 3, -2];
 
-export default function MeCard() {
+export default function MeCard({ onOpen }: { onOpen: () => void }) {
   const [tab, setTab] = useState(meCard.tabs[0].id);
   const active = meCard.tabs.find((t) => t.id === tab)!;
 
@@ -25,6 +25,9 @@ export default function MeCard() {
       <h2 className="me-hello">{meCard.greeting}</h2>
       <p className="me-id">{meCard.identity.join(" · ")}</p>
       <p className="me-head">{meCard.headline}</p>
+      <button className="story-cta me-cta" onClick={onOpen} data-cursor="View">
+        View full story →
+      </button>
 
       <div className="me-tabs" role="tablist" aria-label="About me">
         {meCard.tabs.map((t) => (

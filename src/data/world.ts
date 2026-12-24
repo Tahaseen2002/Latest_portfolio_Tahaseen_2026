@@ -35,7 +35,6 @@ export type Pin = {
   metrics: { value: string; label: string }[];
   cta?: { label: string; href: string };
   photo?: string; // shown on the card (used by the "Me" pointer)
-  milestones?: { year: string; text: string }[];
 };
 
 export const pins: Pin[] = [
@@ -59,13 +58,6 @@ export const pins: Pin[] = [
       { value: "150+", label: "APIs shipped" },
       { value: "3", label: "companies" },
       { value: "21", label: "public repos" },
-    ],
-    milestones: [
-      { year: "2017", text: "Scored 10/10 in 10th, state board, at a government school in Andhra Pradesh" },
-      { year: "2023", text: "B.Tech CSE, IIIT Nuzvid · GPA 8.5 · campus placement" },
-      { year: "2023", text: "Joined FMS Solutions as an intern, earned a full-time offer" },
-      { year: "2024", text: "CodingLimits: owned Talsy, 150+ APIs for 50+ enterprise clients" },
-      { year: "2025", text: "J2W: shipped AssessAI for VIT hiring; built Talos, the recruiters' AI platform" },
     ],
   },
   {
@@ -142,8 +134,8 @@ export const pins: Pin[] = [
     role: "Software Engineer · Growth & development",
     headline: "CodingLimits taught me to own a product.",
     story: [
-      "This is where I became a backend developer: I learnt NestJS, wrote APIs and learnt to secure them.",
-      "I built Talsy, a talent discovery and recruitment platform: personas and role-based access for recruiters, account managers and team leads, AI resume parsing and matching, and production builds on GCP.",
+      "I moved from Hyderabad to Nellore to join a startup as a starting team member, and became full stack: NestJS on the back, Next.js on the front.",
+      "I built Talsy, a talent discovery and recruitment platform, end to end: requirements with stakeholders, demos, live user feedback, testing and deployment on GCP. I also mentored teammates.",
     ],
     metrics: [
       { value: "150+", label: "REST APIs" },
@@ -166,12 +158,12 @@ export const pins: Pin[] = [
     headline: "J2W is where I build AI that does real work.",
     story: [
       "Talos (formerly TalentSphere): J2W's in-house AI recruitment platform for resume matching, screening, interview questions and scoring. Recruiters use it every day.",
-      "AssessAI: AI grades answers, proctors tests and verifies candidates. Shipped and used for VIT campus hiring.",
-      "Also: on-site at GE HealthCare automating long-term artifact storage with Groovy pipelines, and Talk2Data, a chat-with-your-data analytics tool.",
+      "AssessAI: built single-handedly and run for VIT campus placement, with 3,700 candidates at a time.",
+      "GE HealthCare, on-site: three coordinated pipelines that archive 100+ applications for long-term storage, in 1–2 days instead of months. Also: Talk2Data and an Insight Assistant for business heads.",
     ],
     metrics: [
-      { value: "4", label: "AI & automation projects" },
-      { value: "85%", label: "less manual analysis" },
+      { value: "3,700", label: "candidates at a time" },
+      { value: "1–2 days", label: "for work that took months" },
     ],
     cta: { label: "See the journey", href: "#journey" },
   },
@@ -245,7 +237,7 @@ export const journey: JourneyStop[] = [
   {
     id: "codinglimits", label: "CodingLimits", when: "May 2024 – Jul 2025", place: "Nellore", x: 1354, y: 976, color: "#24408e", initial: "C",
     title: "CodingLimits taught me to own a product.",
-    text: "Learnt **NestJS** and APIs, then built **Talsy**, a talent discovery and recruitment platform: **personas & RBAC**, AI resume parsing and matching, deployed on **GCP**.",
+    text: "Joined a startup as a **starting team member** and became **full stack**. Built **Talsy** end to end: requirements, demos, live user feedback, and deployment on **GCP**.",
     metrics: [{ value: "150+", label: "REST APIs" }, { value: "50+", label: "enterprise clients" }],
     gallery: [{ src: "/photos/cl-techteam.webp", caption: "The tech team", wide: true }, { src: "/photos/cl-team.webp", caption: "The whole CodingLimits family" }],
     logo: "/photos/cl-logo.webp",
@@ -253,8 +245,8 @@ export const journey: JourneyStop[] = [
   {
     id: "j2w", label: "J2W", when: "Dec 2025 – Now", place: "Bengaluru", x: 350, y: 1340, color: "#1f6b4a", initial: "J",
     title: "J2W is where I build AI that does real work.",
-    text: "Built **Talos**, the AI recruitment platform J2W's recruiters use daily, and shipped **AssessAI** for **VIT** campus hiring. Also on-site at **GE HealthCare**, and **Talk2Data** analytics.",
-    metrics: [{ value: "4", label: "AI & automation projects" }, { value: "85%", label: "less manual analysis" }],
+    text: "Built **Talos**, the AI recruitment platform J2W's recruiters use daily, and **AssessAI**, which ran **VIT** placement with **3,700 candidates** at a time. Also on-site at **GE HealthCare**, and **Talk2Data**.",
+    metrics: [{ value: "3,700", label: "candidates at a time" }, { value: "1–2 days", label: "for work that took months" }],
     link: { label: "See what I built here", href: "#experience" },
     gallery: [{ src: "/photos/assessai.webp", caption: "AssessAI, used for VIT hiring", wide: true, pos: "0% 0%" }, { src: "/photos/j2w.webp", caption: "Diwali at J2W", pos: "50% 35%" }, { src: "/photos/ge-id.webp", caption: "On-site at GE HealthCare" }],
   },
@@ -262,11 +254,11 @@ export const journey: JourneyStop[] = [
 
 // ---------- Corkboard ----------
 export const notes = [
-  { id: "hello", kind: "paper", title: "Hi, I'm Tahaseen.", lines: ["Full stack & AI engineer", "Based in Ongole, India", "Building at J2W right now"] },
+  { id: "hello", kind: "paper", title: "Hi, I'm Tahaseen.", lines: ["Full stack & AI engineer", "From Andhra Pradesh, India", "Building AI products at J2W"] },
   { id: "motto", kind: "sticky", color: "#fde68a", text: "Code → Deploy → Repeat" },
   { id: "lang", kind: "sticky", color: "#bfdbfe", text: "I speak English, Telugu & Hindi" },
   { id: "likes", kind: "sticky", color: "#fecdd3", text: "I like projects that mix AI, logic and real business workflows." },
-  { id: "interests", kind: "sticky", color: "#bbf7d0", text: "Into data-driven projects, web dev and learning something new every week." },
+  { id: "interests", kind: "sticky", color: "#bbf7d0", text: "Off screen: handball, skits, dance and yoga." },
   { id: "smile", kind: "sticky", color: "#ddd6fe", text: "Good code makes the next developer smile." },
 ] as const;
 
@@ -301,7 +293,7 @@ export const meCard = {
       items: [
         { title: "Side projects", text: "21 public repos, 6 live demos. Built solo, end to end." },
         { title: "Languages", text: "English, Telugu and Hindi." },
-        { title: "Motto", text: "Code → Deploy → Repeat." },
+        { title: "Off screen", text: "Handball, skits, dance and yoga." },
       ],
     },
   ],

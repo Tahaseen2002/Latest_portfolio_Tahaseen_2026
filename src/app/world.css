@@ -170,7 +170,9 @@
 .story-metrics b { display: block; font-family: var(--font-display), sans-serif; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
 .story-metrics span { font-size: 13px; opacity: 0.8; }
 .story-cta { display: inline-flex; margin-top: 18px; padding: 11px 18px; border-radius: 999px; background: var(--w-tint); font-weight: 600; font-size: 14px; }
-.story-cta:hover { background: var(--w-line); }
+.story-cta.me-cta { justify-content: center; margin: 14px 0 4px; background: var(--w-ink); color: var(--w-paper); }
+.story-cta.me-cta:hover { opacity: 0.88; }
+.story-cta:not(.me-cta):hover { background: var(--w-line); }
 .story-nav { display: flex; gap: 6px; margin-top: 18px; }
 .story-nav button { width: 10px; height: 10px; border-radius: 50%; background: var(--w-line); cursor: pointer; }
 .story-nav button.on { width: 26px; border-radius: 999px; }
@@ -622,16 +624,6 @@ button.story-cta { cursor: pointer; border: 0; color: var(--w-ink); font-family:
 
 /* "Me" card */
 .story-photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: center 25%; border: 3px solid #fff; box-shadow: 0 6px 16px -6px rgba(0,0,0,0.4); }
-.story-miles { list-style: none; margin: 16px 0 4px; display: flex; flex-direction: column; gap: 0; border-left: 2px dashed var(--w-line); padding-left: 14px; }
-.story-miles li { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 5px 0; font-size: 13.5px; line-height: 1.4; color: var(--w-body); }
-.story-miles li::before { content: ""; position: absolute; left: -20px; top: 10px; width: 10px; height: 10px; border-radius: 50%; background: #e5533d; box-shadow: 0 0 0 3px var(--w-paper); }
-.story-miles b { color: var(--w-ink); font-family: var(--font-display), sans-serif; }
-.place-me { display: flex; align-items: center; gap: 16px; }
-.place-me img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: center 25%; }
-.place-miles { list-style: none; display: flex; flex-direction: column; gap: 14px; border-left: 2px dashed var(--w-line); padding-left: 20px; margin-top: 6px; }
-.place-miles li { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 10px; font-size: 16px; color: var(--w-body); }
-.place-miles li::before { content: ""; position: absolute; left: -27px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: #e5533d; box-shadow: 0 0 0 4px var(--w-card); }
-.place-miles b { color: var(--w-ink); font-family: var(--font-display), sans-serif; font-size: 18px; }
 
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
