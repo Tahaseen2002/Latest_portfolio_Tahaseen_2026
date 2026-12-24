@@ -10,7 +10,7 @@
 import { AnimatePresence, LayoutGroup, motion, useScroll, useTransform } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import PlacePage from "./PlacePage";
+import PlacePage, { preloadStory } from "./PlacePage";
 import MeCard from "./MeCard";
 import WorldGL, { type Anchor } from "./WorldGL";
 import { hero, pins, scene, signpost, type Pin } from "@/data/world";
@@ -68,7 +68,10 @@ export default function WorldHero({ name, avatar }: { name: string; avatar: stri
     if (scrolled && !expanded) setOpenId(null);
   }, [scrolled, expanded]);
 
-  const openPin = (id: string | null) => setOpenId(id);
+  const openPin = (id: string | null) => {
+    if (id) preloadStory(id);
+    setOpenId(id);
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -198,7 +201,7 @@ export default function WorldHero({ name, avatar }: { name: string; avatar: stri
           </motion.p>
           <motion.a href="#story" className="fly-chip" initial={{ opacity: 0, y: 10 }} animate={{ opacity: open ? 0 : 1, y: 0 }} transition={{ delay: open ? 0 : 1.6 }}>
             <span className="mouse" aria-hidden="true">
-              <motion.i animate={{ y: [0, 5, 0] }} transition={{ repeat: Infinity, duration: 1.4 }} />
+              <i />
             </span>
             scroll to fly in
           </motion.a>

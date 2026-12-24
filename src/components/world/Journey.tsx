@@ -52,6 +52,40 @@ function routePath(stops: JourneyStop[]) {
 }
 const ROUTE = routePath(journey);
 
+// The same curve as points at equal distances, plus where each city lies on it (0..1).
+// Calculated here because asking the browser to measure an SVG path is very slow.
+const ROUTE_POINTS = (() => {
+  const raw: { x: number; y: number; d: number }[] = [{ x: journey[0].x, y: journey[0].y, d: 0 }];
+  const stops = [0];
+  for (let i = 1; i < journey.length; i++) {
+    const a = journey[i - 1];
+    const b = journey[i];
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    for (let k = 1; k <= 200; k++) {
+      const t = k / 200;
+      const u = 1 - t;
+      const c1 = 3 * u * u * t;
+      const c2 = 3 * u * t * t;
+      const c3 = t * t * t;
+      const x = a.x + dx * (c1 * 0.45 + c2 * 0.55 + c3);
+      const y = a.y + dy * (c1 * 0.05 + c2 * 0.95 + c3);
+      const last = raw[raw.length - 1];
+      raw.push({ x, y, d: last.d + Math.hypot(x - last.x, y - last.y) });
+    }
+    stops.push(raw[raw.length - 1].d);
+  }
+  const total = raw[raw.length - 1].d;
+  let j = 0;
+  const pts = Array.from({ length: 1201 }, (_, i) => {
+    const d = (i / 1200) * total;
+    while (j < raw.length - 2 && raw[j + 1].d < d) j++;
+    const f = Math.min(1, (d - raw[j].d) / (raw[j + 1].d - raw[j].d));
+    return { x: raw[j].x + (raw[j + 1].x - raw[j].x) * f, y: raw[j].y + (raw[j + 1].y - raw[j].y) * f };
+  });
+  return { pts, fr: stops.map((d) => d / total) };
+})();
+
 function Rich({ text }: { text: string }) {
   return (
     <>
@@ -165,20 +199,12 @@ export default function Journey() {
     const path = routeRef.current;
     const stageEl = stageRef.current;
     if (!path || !stageEl) return;
-    const L = path.getTotalLength();
-    const fr = journey.map((s) => {
-      let best = 0;
-      let bd = Infinity;
-      for (let i = 0; i <= 800; i++) {
-        const pt = path.getPointAtLength((i / 800) * L);
-        const d = (pt.x - s.x) ** 2 + (pt.y - s.y) ** 2;
-        if (d < bd) {
-          bd = d;
-          best = i / 800;
-        }
-      }
-      return best;
-    });
+    const { pts, fr } = ROUTE_POINTS;
+    const at = (q: number) => {
+      const f = clamp(q) * (pts.length - 1);
+      const i = Math.min(pts.length - 2, Math.floor(f));
+      return { x: pts[i].x + (pts[i + 1].x - pts[i].x) * (f - i), y: pts[i].y + (pts[i + 1].y - pts[i].y) * (f - i) };
+    };
     const routeAt = (t: number) => {
       let u = clamp(t) * units;
       for (let i = 0; i < journey.length; i++) {
@@ -211,22 +237,32 @@ export default function Journey() {
     let lastStage = "";
     let lastStep = -1;
 
+    let W = stageEl.clientWidth;
+    let H = stageEl.clientHeight;
+    let settled = false;
+    const ro = new ResizeObserver(() => {
+      W = stageEl.clientWidth;
+      H = stageEl.clientHeight;
+      settled = false;
+    });
+    ro.observe(stageEl);
+
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       const target = scrollYProgress.get();
+      if (settled && target === p) return; // nothing moved: nothing to draw
       p += (target - p) * (reduce ? 1 : 1 - Math.exp(-dt / 0.16));
       if (Math.abs(target - p) < 1e-5) p = target;
 
-      const W = stageEl.clientWidth;
-      const H = stageEl.clientHeight;
       const phone = W < 760;
       const z = smooth(0.04, 0.14, p) * (1 - smooth(0.87, 0.96, p));
       const { q, st } = routeAt((p - T0) / (T1 - T0));
-      const pt = path.getPointAtLength(q * L);
-      const a = path.getPointAtLength(Math.min(L, q * L + 8));
-      const b = path.getPointAtLength(Math.max(0, q * L - 8));
+      const pt = at(q);
+      // the way it came from: at a city the road can turn back on itself
+      const a = at(Math.max(q, 0.004));
+      const b = at(Math.max(q, 0.004) - 0.004);
       const heading = (Math.atan2(a.y - b.y, a.x - b.x) * 180) / Math.PI;
 
       const s0 = Math.min((W * (phone ? 0.92 : 0.56)) / (bx1 - bx0), (H * 0.52) / (by1 - by0));
@@ -245,6 +281,8 @@ export default function Journey() {
       while (want < -180) want += 360;
       want = clamp(want * 0.4, -24, 24) * z;
       bearing += (want - bearing) * (1 - Math.exp(-dt / 0.35));
+
+      settled = p === target && Math.abs(want - bearing) < 0.01;
 
       const world = worldRef.current;
       if (!world) return;
@@ -274,6 +312,7 @@ export default function Journey() {
       if (compassRef.current) compassRef.current.style.transform = `rotate(${-bearing}deg)`;
       // round overview map that opens up to full screen
       const m = 30 + 140 * z;
+      stageEl.classList.toggle("is-full", z > 0.995); // fully open: no mask needed
       stageEl.style.setProperty("--mr", `${m}vmax`);
       stageEl.style.setProperty("--my", `${63 - 11 * z}%`);
       if (headRef.current) {
@@ -285,7 +324,13 @@ export default function Journey() {
       if (stg !== lastStage) setStage((lastStage = stg) as "overview" | "travel" | "end");
       if (st !== lastStep) setStep((lastStep = st));
     };
-    raf = requestAnimationFrame(frame);
+    // Only run while the journey is on screen
+    const io = new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf);
+      settled = false;
+      if (e.isIntersecting) raf = requestAnimationFrame(frame);
+    });
+    io.observe(stageEl);
 
     // dot clicks need to know the scroll positions
     (ref.current as HTMLElement & { goTo?: (i: number) => void }).goTo = (i: number) => {
@@ -294,7 +339,11 @@ export default function Journey() {
       const pp = T0 + (u / units) * (T1 - T0);
       window.scrollTo({ top: el.offsetTop + pp * (el.offsetHeight - window.innerHeight), behavior: "smooth" });
     };
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      ro.disconnect();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

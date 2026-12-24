@@ -63,7 +63,7 @@ export default function GiftSkills() {
                 style={{ left: `${10 + ((i * 37) % 80)}%` }}
                 initial={{ opacity: 0, y: 0, scale: 0.4 }}
                 animate={{ opacity: [0, 1, 0], y: -140 - (i % 4) * 30, scale: [0.4, 1, 0.6] }}
-                transition={{ duration: 1.8 + (i % 3) * 0.4, delay: 0.1 + i * 0.12, repeat: Infinity, repeatDelay: 0.6 }}
+                transition={{ duration: 1.8 + (i % 3) * 0.4, delay: 0.1 + i * 0.12, repeat: 4, repeatDelay: 0.6 }}
               >
                 ✦
               </motion.span>

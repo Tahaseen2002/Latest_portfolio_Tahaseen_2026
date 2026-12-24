@@ -36,8 +36,13 @@ export default function Cursor() {
     const onLeave = () => setVisible(false);
     // scrolling moves the page under a still mouse: re-check what's under it
     let lx = -1, ly = -1;
+    let wait: ReturnType<typeof setTimeout> | undefined;
     const onScroll = () => {
-      if (lx < 0) return;
+      if (lx < 0 || wait) return;
+      wait = setTimeout(check, 120);
+    };
+    const check = () => {
+      wait = undefined;
       const t = document.elementFromPoint(lx, ly);
       setLabel(t?.closest?.("[data-cursor]")?.getAttribute("data-cursor") || null);
       setVisible(!!t?.closest?.(".world, [data-cursor]"));
@@ -58,6 +63,7 @@ export default function Cursor() {
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerleave", onLeave);
     return () => {
+      clearTimeout(wait);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("click", onClick, true);
       window.removeEventListener("scroll", onScroll, true);

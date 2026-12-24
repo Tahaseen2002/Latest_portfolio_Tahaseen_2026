@@ -290,7 +290,7 @@ function ExamHall() {
   const [exam, setExam] = useState<Exam>("idle");
   const [caught, setCaught] = useState(0);
   // Everything the drawing needs, kept out of React
-  const hall = useRef({ w: 0, h: 0, cols: 1, cell: 1, began: 0, exam: "idle" as Exam, red: [] as number[], green: new Set<number>(), next: 0 });
+  const hall = useRef({ w: 0, h: 0, cols: 1, cell: 1, began: 0, exam: "idle" as Exam, red: [] as number[], green: new Set<number>(), next: 0, full: null as HTMLCanvasElement | null });
 
   const where = useCallback((i: number) => {
     const s = hall.current;
@@ -311,20 +311,31 @@ function ExamHall() {
       const front = s.exam === "idle" ? 0 : reduce ? 2 : (now - s.began) / 1700;
       const r = Math.max(1.3, s.cell * 0.3);
       let on = 0;
-      const lit = new Path2D();
-      const dim = new Path2D();
-      for (let i = 0; i < t.count; i++) {
-        const { x, y } = where(i);
-        const inside = front > x / s.w + ((i * 37) % 23) / 110;
-        if (inside) on++;
-        const p = inside ? lit : dim;
-        p.moveTo(x + r, y);
-        p.arc(x, y, r, 0, Math.PI * 2);
+      if (s.full && s.exam !== "idle" && front > 1.3) {
+        on = t.count;
+        g.drawImage(s.full, 0, 0, s.w, s.h);
+      } else {
+        const lit = new Path2D();
+        const dim = new Path2D();
+        for (let i = 0; i < t.count; i++) {
+          const { x, y } = where(i);
+          const inside = front > x / s.w + ((i * 37) % 23) / 110;
+          if (inside) on++;
+          const p = inside ? lit : dim;
+          p.moveTo(x + r, y);
+          p.arc(x, y, r, 0, Math.PI * 2);
+        }
+        g.fillStyle = "#2c5a48";
+        g.fill(dim);
+        g.fillStyle = "#8ff0c0";
+        g.fill(lit);
+        if (on === t.count) {
+          s.full = document.createElement("canvas");
+          s.full.width = c.width;
+          s.full.height = c.height;
+          s.full.getContext("2d")?.drawImage(c, 0, 0);
+        }
       }
-      g.fillStyle = "#2c5a48";
-      g.fill(dim);
-      g.fillStyle = "#8ff0c0";
-      g.fill(lit);
       for (const i of s.green) {
         const { x, y } = where(i);
         g.fillStyle = "#ffd15c";
@@ -371,6 +382,7 @@ function ExamHall() {
       s.h = el.clientHeight;
       s.cols = Math.ceil(Math.sqrt((t.count * s.w) / s.h));
       s.cell = s.w / s.cols;
+      s.full = null;
       s.red = [];
       s.next = s.green.size;
       s.green = new Set(s.green);
