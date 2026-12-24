@@ -3,11 +3,9 @@
 // The full explanation for one place on the map. It grows out of the story card
 // (shared layout animation) and fills the screen, like a case-study page.
 
-import Link from "next/link";
 import { motion } from "motion/react";
 import { startTransition, useEffect, useRef, useState, type ComponentType } from "react";
 import type { Pin } from "@/data/world";
-import { projects } from "@/data/projects";
 import { pauseOffscreen } from "./perf";
 
 // Each story is its own download, fetched when its card opens on the map
@@ -20,10 +18,11 @@ const loaders: Record<string, () => Promise<Loaded>> = {
   fms: () => import("./FmsStory").then((m) => ({ Story: m.default, Meter: m.DayClock })),
   codinglimits: () => import("./LimitsStory").then((m) => ({ Story: m.default, Meter: m.VersionMeter })),
   j2w: () => import("./J2wStory").then((m) => ({ Story: m.default, Meter: m.LapMeter })),
+  lab: () => import("./LabStory").then((m) => ({ Story: m.default, Meter: m.RepoMeter })),
 };
 export const preloadStory = (id: string) => void loaders[id]?.().catch(() => {});
 
-export default function PlacePage({ pin, index, total, onClose, onNext, nextTitle }: { pin: Pin; index: number; total: number; onClose: () => void; onNext: () => void; nextTitle: string }) {
+export default function PlacePage({ pin, onClose, onNext, nextTitle }: { pin: Pin; onClose: () => void; onNext: () => void; nextTitle: string }) {
   // Lock page scroll while the explanation is open; start it at the top
   useEffect(() => {
     const root = document.documentElement;
@@ -81,62 +80,10 @@ export default function PlacePage({ pin, index, total, onClose, onNext, nextTitl
           {story && <story.Meter />}
         </header>
 
-        {loaders[pin.id] ? (
-          story && (
-            <motion.div ref={content} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
-              <story.Story onClose={onClose} onNext={onNext} nextTitle={nextTitle} />
-            </motion.div>
-          )
-        ) : (
-          <>
-        <section className="place-hero">
-          <p className="kicker" style={{ color: pin.color }}>
-            Stop {index + 1} of {total}{pin.year && ` · ${pin.year}`}
-          </p>
-          <h1>{pin.title}</h1>
-          <p className="place-role">{pin.role}</p>
-          <p className="place-headline">{pin.headline}</p>
-          <div className="place-metrics">
-            {pin.metrics.map((m) => (
-              <div key={m.label}>
-                <b>{m.value}</b>
-                <span>{m.label}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="place-body">
-          {pin.story.map((p) => (
-            <p key={p} className="place-lead">
-              {p}
-            </p>
-          ))}
-
-          {/* Side projects */}
-          {pin.id === "lab" && (
-            <div className="place-projects">
-              {projects.map((p) => (
-                <Link key={p.slug} href={`/projects/${p.slug}`} className="place-project" data-cursor="View">
-                  <span className="kicker">{p.tag}</span>
-                  <b>{p.title}</b>
-                  <span>{p.summary}</span>
-                  <em>Read the case study →</em>
-                </Link>
-              ))}
-            </div>
-          )}
-
-          <div className="place-end">
-            <button className="w-btn" onClick={onClose} data-cursor="Back">
-              ← Back to the map
-            </button>
-            <button className="w-btn dark" onClick={onNext} data-cursor="Next">
-              Next stop: {nextTitle} →
-            </button>
-          </div>
-        </section>
-          </>
+        {story && (
+          <motion.div ref={content} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+            <story.Story onClose={onClose} onNext={onNext} nextTitle={nextTitle} />
+          </motion.div>
         )}
       </motion.div>
     </motion.div>

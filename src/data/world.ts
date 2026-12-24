@@ -177,9 +177,10 @@ export const pins: Pin[] = [
     initial: "✦",
     title: "Side projects",
     role: "Personal projects, built solo",
-    headline: "Where I build things just to see if I can.",
+    headline: "When the workday ends, I build.",
     story: [
-      "An AI productivity dashboard, a resume-parsing ATS, an IEEE-inspired graphical password and a JSON graph tool, each built solo from frontend to deployment.",
+      "Nobody assigns these. When I get free time, I pick something I don't know yet, learn it and build it.",
+      "An AI team dashboard, a resume-reading ATS, a password you click on a picture and a JSON graph tool. Open the full story to try all four.",
     ],
     metrics: [
       { value: "21", label: "public repos" },

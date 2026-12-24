@@ -280,8 +280,6 @@ export default function WorldHero({ name, avatar }: { name: string; avatar: stri
               <PlacePage
                 key={`page-${open.id}`}
                 pin={open}
-                index={openIndex}
-                total={pins.length}
                 nextTitle={next.title}
                 onClose={() => setExpanded(false)}
                 onNext={() => openPin(next.id)}
